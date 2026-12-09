@@ -549,6 +549,15 @@ body {
   letter-spacing: 0.1em;
 }
 
+.star-partial {
+  display: inline-block;
+  background: linear-gradient(90deg, #f59e0b 70%, #cbd5e1 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
 /* =========================================================
    CONTACTO, MAPA Y FORMULARIO
    ========================================================= */
