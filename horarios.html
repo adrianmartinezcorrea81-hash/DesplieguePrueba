@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horarios y Plazas | EULER Academia Requena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA SUPERIOR FIJA -->
+  <header class="site-header">
+    <a href="index.html" class="header-brand" aria-label="Inicio EULER Academia Requena">
+      <svg class="euler-logo-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Euler Centro de Formación y Negocios">
+        <text x="24" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold">e</text>
+        <text x="68" y="83" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="bold" transform="rotate(-10 80 70)">u</text>
+        <text x="104" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="bold">l</text>
+        <text x="130" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold">e</text>
+        <text x="176" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold">R</text>
+        <text x="32" y="99" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.7">CENTRO DE FORMACIÓN &amp; NEGOCIOS</text>
+      </svg>
+    </a>
+
+    <div class="header-location">
+      <span class="location-badge">Requena · Valencia</span>
+      <span class="header-subinfo">C/ Algaira, 5 · Tel: 651 47 34 05</span>
+    </div>
+  </header>
+
+  <!-- BARRA LATERAL IZQUIERDA FIJA -->
+  <aside class="sidebar" aria-label="Navegación principal">
+    <div>
+      <div class="sidebar-title">Índice de la Academia</div>
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html">
+            <span class="nav-index">1</span>
+            <span>Quiénes somos</span>
+          </a>
+        </li>
+        <li>
+          <a href="niveles.html">
+            <span class="nav-index">2</span>
+            <span>Niveles y Asignaturas</span>
+          </a>
+        </li>
+        <li>
+          <a href="horarios.html">
+            <span class="nav-index">3</span>
+            <span>Horarios y Plazas</span>
+          </a>
+        </li>
+        <li>
+          <a href="metodologia.html">
+            <span class="nav-index">4</span>
+            <span>Metodología</span>
+          </a>
+        </li>
+        <li>
+          <a href="centro.html">
+            <span class="nav-index">5</span>
+            <span>Aulas y Reseñas</span>
+          </a>
+        </li>
+        <li>
+          <a href="contacto.html">
+            <span class="nav-index">6</span>
+            <span>Ubicación y Contacto</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Turnos y aforo</strong>
+      <a href="horarios.html">Consultar tabla de grupos</a>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO DERECHO -->
+  <main class="main-content">
+    <div class="page-container">
+      <div class="page-header">
+        <span class="page-kicker">Organización de Clases</span>
+        <h1>Horarios y Máximo de Alumnos por Clase</h1>
+        <p>Distribución de turnos según el curso del alumno con grupos reducidos y cierre diario del centro a las 21:30 h.</p>
+      </div>
+
+      <div class="highlight-box">
+        Para garantizar una atención personalizada en cada mesa, las aulas tienen un límite máximo de <strong>5 a 6 alumnos por clase</strong> según la etapa educativa. Nuestro último turno finaliza a las <strong>21:30 h</strong>.
+      </div>
+
+      <section class="schedule-table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Curso / Etapa del Alumno</th>
+              <th>Días lectivos</th>
+              <th>Horario de clase</th>
+              <th>Máx. alumnos / clase</th>
+              <th>Estado actual</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Educación Primaria (1.º a 6.º)</strong></td>
+              <td>Lunes a Jueves</td>
+              <td>16:00 – 17:30 h</td>
+              <td>6 alumnos</td>
+              <td><span class="badge-status badge-available">Plazas disponibles (4/6)</span></td>
+              <td><a href="contacto.html?curso=primaria" class="table-link">Solicitar plaza</a></td>
+            </tr>
+            <tr>
+              <td><strong>1.º y 2.º de ESO</strong></td>
+              <td>Lunes a Viernes</td>
+              <td>17:00 – 18:30 h</td>
+              <td>6 alumnos</td>
+              <td><span class="badge-status badge-full">Grupo completo (6/6)</span></td>
+              <td><a href="contacto.html?curso=eso12" class="table-link table-link-warn">Lista de espera</a></td>
+            </tr>
+            <tr>
+              <td><strong>3.º y 4.º de ESO</strong></td>
+              <td>Lunes a Viernes</td>
+              <td>18:00 – 19:30 h</td>
+              <td>6 alumnos</td>
+              <td><span class="badge-status badge-available">Plazas disponibles (5/6)</span></td>
+              <td><a href="contacto.html?curso=eso34" class="table-link">Solicitar plaza</a></td>
+            </tr>
+            <tr>
+              <td><strong>Idiomas y Ciclos Formativos</strong></td>
+              <td>Martes y Jueves</td>
+              <td>18:30 – 20:00 h</td>
+              <td>6 alumnos</td>
+              <td><span class="badge-status badge-available">Plazas disponibles (3/6)</span></td>
+              <td><a href="contacto.html?curso=idiomas" class="table-link">Solicitar plaza</a></td>
+            </tr>
+            <tr>
+              <td><strong>1.º de Bachillerato</strong></td>
+              <td>Lunes a Viernes</td>
+              <td>19:00 – 20:30 h</td>
+              <td>5 alumnos</td>
+              <td><span class="badge-status badge-available">Plazas disponibles (4/5)</span></td>
+              <td><a href="contacto.html?curso=bach1" class="table-link">Solicitar plaza</a></td>
+            </tr>
+            <tr>
+              <td><strong>2.º de Bachillerato y PAU / EBAU</strong></td>
+              <td>Lunes a Viernes</td>
+              <td>19:30 – 21:30 h</td>
+              <td>5 alumnos</td>
+              <td><span class="badge-status badge-full">Grupo completo (5/5)</span></td>
+              <td><a href="contacto.html?curso=bach2" class="table-link table-link-warn">Lista de espera</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cards-grid">
+        <article class="card">
+          <span class="card-tag">Aforo limitado</span>
+          <h3>¿Por qué limitamos las plazas?</h3>
+          <p>Mantener un tope de 5 alumnos en Bachillerato y 6 en Primaria/ESO permite que el profesorado revise ejercicios individualmente sin esperas.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Grupos completos</span>
+          <h3>¿Qué ocurre si un grupo está lleno?</h3>
+          <p>Si el turno de tu curso ya ha alcanzado su máximo de alumnos, puedes enviar tu solicitud desde <a href="contacto.html">Contacto</a> para recibir aviso prioritario en cuanto se libere una plaza.</p>
+        </article>
+      </section>
+
+      <footer class="page-footer">
+        <span><strong>EULER Academia Requena</strong> — Centro de Formación &amp; Negocios</span>
+        <span>C/ Algaira, 5 · 46340 Requena (Valencia)</span>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

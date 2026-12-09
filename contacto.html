@@ -45,20 +45,26 @@
           </a>
         </li>
         <li>
-          <a href="metodologia.html">
+          <a href="horarios.html">
             <span class="nav-index">3</span>
+            <span>Horarios y Plazas</span>
+          </a>
+        </li>
+        <li>
+          <a href="metodologia.html">
+            <span class="nav-index">4</span>
             <span>Metodología</span>
           </a>
         </li>
         <li>
           <a href="centro.html">
-            <span class="nav-index">4</span>
+            <span class="nav-index">5</span>
             <span>Aulas y Reseñas</span>
           </a>
         </li>
         <li>
           <a href="contacto.html">
-            <span class="nav-index">5</span>
+            <span class="nav-index">6</span>
             <span>Ubicación y Contacto</span>
           </a>
         </li>
@@ -66,8 +72,8 @@
     </div>
 
     <div class="sidebar-footer">
-      <strong>Horario de tardes</strong>
-      Abierto hasta las 21:30 h
+      <strong>Turnos y aforo</strong>
+      <a href="horarios.html">Consultar tabla de grupos</a>
     </div>
   </aside>
 
@@ -77,11 +83,11 @@
       <div class="page-header">
         <span class="page-kicker">Dónde estamos</span>
         <h1>Ubicación y Contacto</h1>
-        <p>Ponte en contacto con nosotros para consultar horarios, grupos disponibles y tarifas.</p>
+        <p>Ponte en contacto con nosotros para resolver tus dudas o solicitar plaza en tu grupo.</p>
       </div>
 
       <section class="contact-grid">
-        <!-- DATOS DE CONTACTO REALES -->
+        <!-- DATOS DE CONTACTO -->
         <div class="card">
           <h2 style="margin-bottom: 1rem;">Datos del centro</h2>
           <ul class="info-list">
@@ -98,8 +104,8 @@
               <a href="tel:+34651473405">651 47 34 05</a> / <a href="tel:+34686532476">686 532 476</a>
             </li>
             <li>
-              <span class="info-label">Horario habitual</span>
-              Tardes — Abierto hasta las <strong>21:30 h</strong>
+              <span class="info-label">Turnos y disponibilidad</span>
+              Consulta los grupos y plazas en <a href="horarios.html"><strong>Horarios y Plazas</strong></a>
             </li>
             <li>
               <span class="info-label">Redes sociales</span>
@@ -108,7 +114,7 @@
           </ul>
         </div>
 
-        <!-- FORMULARIO INTERACTIVO -->
+        <!-- FORMULARIO INTERACTIVO CON AVISO DE GRUPO LLENO -->
         <div class="card">
           <h2 style="margin-bottom: 1rem;">Envíanos tu consulta</h2>
           <form id="euler-contact-form" class="contact-form" novalidate>
@@ -125,17 +131,20 @@
             <div class="form-group">
               <label for="nivel">Curso o etapa educativa</label>
               <select id="nivel" name="nivel">
-                <option value="2.º de Bachillerato / PAU">2.º de Bachillerato / PAU</option>
-                <option value="1.º de Bachillerato">1.º de Bachillerato</option>
-                <option value="ESO (1.º a 4.º)">ESO (1.º a 4.º)</option>
-                <option value="Educación Primaria">Educación Primaria</option>
-                <option value="Idiomas o Ciclos Formativos">Idiomas o Ciclos Formativos</option>
+                <option value="bach2">2.º de Bachillerato y PAU / EBAU</option>
+                <option value="bach1">1.º de Bachillerato</option>
+                <option value="eso34">3.º y 4.º de ESO</option>
+                <option value="eso12">1.º y 2.º de ESO</option>
+                <option value="primaria">Educación Primaria (1.º a 6.º)</option>
+                <option value="idiomas">Idiomas y Ciclos Formativos</option>
               </select>
             </div>
 
+            <div id="group-status-alert" class="form-feedback" role="alert"></div>
+
             <div class="form-group">
               <label for="mensaje">Asignaturas o consulta</label>
-              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Indica qué asignaturas necesitas reforzar o tu disponibilidad..." required></textarea>
+              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Indica qué asignaturas necesitas reforzar..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">Enviar solicitud de información</button>

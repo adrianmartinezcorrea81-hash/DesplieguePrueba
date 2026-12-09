@@ -57,7 +57,6 @@ body {
   color: #ffffff;
   border-bottom: 3px solid var(--green-dark);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-  /* Fondo verde lima con geometría poligonal inspirada en el logotipo */
   background-color: #67c912;
   background-image:
     linear-gradient(125deg, rgba(132, 224, 36, 0.85) 0%, rgba(103, 201, 18, 0.75) 48%, rgba(78, 168, 9, 0.92) 48.2%, rgba(92, 186, 14, 0.88) 100%),
@@ -149,11 +148,11 @@ body {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 1.05rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   text-decoration: none;
   color: var(--text-main);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   border-left: 5px solid transparent;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -203,6 +202,16 @@ body {
   display: block;
   color: var(--text-main);
   margin-bottom: 0.2rem;
+}
+
+.sidebar-footer a {
+  color: var(--green-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sidebar-footer a:hover {
+  text-decoration: underline;
 }
 
 /* =========================================================
@@ -309,6 +318,100 @@ body {
 }
 
 /* =========================================================
+   TABLA DE HORARIOS Y AFORO (horarios.html)
+   ========================================================= */
+
+.schedule-table-wrapper {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.schedule-table thead {
+  background-color: var(--green-dark);
+  color: #ffffff;
+}
+
+.schedule-table th {
+  padding: 1rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.schedule-table td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-available {
+  background-color: var(--green-soft);
+  color: var(--green-dark);
+  border: 1px solid var(--green-border);
+}
+
+.badge-full {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.table-link {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background-color: var(--green-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.table-link:hover {
+  background-color: var(--green-dark);
+}
+
+.table-link-warn {
+  background-color: #d97706;
+}
+
+.table-link-warn:hover {
+  background-color: #b45309;
+}
+
+/* =========================================================
    TARJETAS Y REJILLAS GENERALES
    ========================================================= */
 
@@ -333,11 +436,6 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-.card-featured {
-  border: 2px solid var(--green-primary);
-  background: linear-gradient(180deg, var(--green-soft) 0%, #ffffff 32%);
-}
-
 .card-tag {
   display: inline-block;
   font-size: 0.75rem;
@@ -348,11 +446,6 @@ body {
   background-color: var(--green-soft);
   color: var(--green-dark);
   margin-bottom: 0.75rem;
-}
-
-.card-featured .card-tag {
-  background-color: var(--green-primary);
-  color: #ffffff;
 }
 
 .card h2,
@@ -548,6 +641,7 @@ body {
   font-size: 1.15rem;
   letter-spacing: 0.1em;
 }
+
 .star-partial {
   display: inline-block;
   letter-spacing: normal;
@@ -635,8 +729,9 @@ body {
   display: none;
   padding: 0.9rem 1rem;
   border-radius: 8px;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 600;
+  line-height: 1.45;
 }
 
 .form-feedback.success {
@@ -644,6 +739,13 @@ body {
   background-color: var(--green-soft);
   color: var(--green-dark);
   border: 1px solid var(--green-primary);
+}
+
+.form-feedback.warning {
+  display: block;
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #f59e0b;
 }
 
 .form-feedback.error {
@@ -710,7 +812,7 @@ body {
   }
 
   .sidebar-nav a {
-    padding: 0.85rem 0.75rem;
+    padding: 0.8rem 0.75rem;
     font-size: 0.84rem;
   }
 
