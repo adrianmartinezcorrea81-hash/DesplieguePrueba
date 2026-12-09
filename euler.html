@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EULER Academia Requena | Centro de Formación &amp; Negocios</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes modernas Plus Jakarta Sans e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        euler: {
+                            lime: '#65c817',
+                            bright: '#74d622',
+                            mid: '#58b910',
+                            dark: '#4ea80c',
+                            deep: '#2E5A03',
+                            soft: '#F8FAFC',
+                            ink: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fondo poligonal geométrico inspirado en la identidad visual de EULER */
+        .euler-poly-bg {
+            background-color: #68c914;
+            background-image: 
+                linear-gradient(115deg, rgba(123, 224, 30, 0.88) 0%, rgba(123, 224, 30, 0.88) 35%, transparent 35.2%),
+                linear-gradient(245deg, rgba(86, 184, 14, 0.82) 0%, rgba(86, 184, 14, 0.82) 42%, transparent 42.2%),
+                linear-gradient(30deg, rgba(123, 224, 30, 0.45) 0%, rgba(123, 224, 30, 0.45) 55%, rgba(78, 166, 11, 0.6) 55.2%);
+            overflow: hidden;
+        }
+
+        /* Cabecera superior fija de 110px de altura */
+        .fixed-top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 110px;
+            z-index: 100;
+        }
+
+        /* Barra lateral izquierda fija ocupando el 100% del alto restante hasta el borde inferior */
+        .left-navbar-fixed {
+            position: fixed;
+            top: 110px;
+            left: 0;
+            bottom: 0;
+            width: 240px;
+            z-index: 90;
+            overflow-y: auto;
+            background-color: #f8fafc;
+            border-right: 2px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Área principal desplazada exactamente 240px a la derecha y 110px hacia abajo */
+        .main-content-offset {
+            margin-left: 240px;
+            margin-top: 110px;
+            padding: 36px 44px;
+        }
+
+        /* Compensación exacta para la cabecera fija al navegar a cualquier ancla */
+        section[id] {
+            scroll-margin-top: 132px;
+        }
+
+        /* Adaptación proporcional en pantallas estrechas manteniendo siempre visible la barra izquierda */
+        @media (max-width: 639px) {
+            .left-navbar-fixed {
+                width: 170px;
+            }
+            .main-content-offset {
+                margin-left: 170px;
+                padding: 24px 18px;
+            }
+        }
+
+        /* Estilo activo y divisiones horizontales en el índice lateral izquierdo */
+        .nav-item {
+            transition: all 0.18s ease;
+            border-left: 4px solid transparent;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .nav-item:hover {
+            background-color: #f1f5f9;
+            color: #2E5A03;
+            padding-left: 1.35rem;
+        }
+        .nav-item.active {
+            background-color: #ecfccb;
+            border-left-color: #56b80e;
+            color: #2E5A03;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-euler-soft text-euler-ink antialiased selection:bg-euler-lime selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABECERA SUPERIOR FIJA (110px de altura, 100% ancho)               -->
+    <!-- ===================================================================== -->
+    <header class="euler-poly-bg fixed-top-header w-full shadow-md border-b border-euler-dark/40">
+        <!-- Formas poligonales SVG decorativas en tonos #56b80e, #68c914, #7be01e, #4ea60b -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" preserveAspectRatio="none" viewBox="0 0 1440 260">
+            <polygon points="0,0 520,0 380,260 0,260" fill="#7be01e"></polygon>
+            <polygon points="520,0 980,0 740,260 380,260" fill="#56b80e"></polygon>
+            <polygon points="980,0 1440,0 1440,260 740,260" fill="#68c914"></polygon>
+            <polygon points="740,260 1180,110 1440,260" fill="#4ea60b" opacity="0.7"></polygon>
+        </svg>
+
+        <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-center relative">
+            <!-- Logotipo tipográfico blanco "euler" + "CENTRO DE FORMACIÓN & NEGOCIOS" -->
+            <div class="flex flex-col items-center justify-center">
+                <svg class="w-48 sm:w-60 h-auto drop-shadow-sm" viewBox="0 0 380 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo EULER Centro de Formación y Negocios">
+                    <!-- Letra 'e' inicial -->
+                    <text x="58" y="82" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="400" letter-spacing="-2">e</text>
+                    <!-- Letra 'u' ligeramente descendida e inclinada -->
+                    <text x="103" y="92" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-style="italic" transform="rotate(11 115 78)">u</text>
+                    <!-- Letra 'l' alta -->
+                    <text x="135" y="82" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="400">l</text>
+                    <!-- Letra 'e' central -->
+                    <text x="162" y="82" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="400">e</text>
+                    <!-- Letra 'R' mayúscula final -->
+                    <text x="210" y="83" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="400">R</text>
+                    <!-- Subtítulo en mayúsculas -->
+                    <text x="190" y="108" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="11" font-weight="700" letter-spacing="2.3">CENTRO DE FORMACIÓN &amp; NEGOCIOS</text>
+                </svg>
+            </div>
+
+            <!-- Insignia discreta de ubicación a la derecha -->
+            <span class="hidden sm:inline-flex absolute right-6 items-center gap-1.5 px-3 py-1 rounded-full bg-euler-deep/30 text-white text-xs font-semibold tracking-wide backdrop-blur-xs border border-white/25">
+                <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                </svg>
+                Requena · Valencia
+            </span>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. BARRA DE NAVEGACIÓN LATERAL IZQUIERDA FIJA (100% alto ventana)     -->
+    <!-- ===================================================================== -->
+    <aside id="sidebar-nav" aria-label="Índice lateral de secciones" class="left-navbar-fixed">
+        <div>
+            <!-- Encabezado pequeño del índice -->
+            <div class="px-4 sm:px-5 py-3.5 bg-slate-100 border-b border-slate-300 flex items-center justify-between">
+                <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600">Secciones · Índice</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-euler-mid"></span>
+            </div>
+
+            <!-- Lista vertical de apartados con líneas horizontales divisorias -->
+            <nav aria-label="Navegación principal por secciones" class="flex flex-col">
+                <a href="#quienes-somos" data-section="quienes-somos" class="nav-item active px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>1. Quiénes somos</span>
+                    <svg class="w-4 h-4 shrink-0 text-euler-mid" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="#niveles" data-section="niveles" class="nav-item px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>2. Niveles y Asignaturas</span>
+                    <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="#metodologia" data-section="metodologia" class="nav-item px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>3. Metodología</span>
+                    <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="#aulas" data-section="aulas" class="nav-item px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>4. Nuestras Aulas</span>
+                    <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="#resenas" data-section="resenas" class="nav-item px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>5. Reseñas y Comunidad</span>
+                    <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                <a href="#contacto" data-section="contacto" class="nav-item px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-700 flex items-center justify-between gap-2">
+                    <span>6. Ubicación y Contacto</span>
+                    <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Relleno inferior continuo y tarjeta rápida de llamada hasta el borde inferior -->
+        <div class="mt-auto pt-4">
+            <div class="p-3.5 sm:p-4 m-2.5 sm:m-3.5 rounded-2xl bg-white border border-euler-mid/35 shadow-xs">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-euler-deep mb-1">¿Dudas con alguna asignatura?</p>
+                <p class="text-[11px] text-slate-600 mb-2.5 leading-relaxed">Te asesoramos sin compromiso sobre horarios y grupos de repaso.</p>
+                <a href="tel:651473405" class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-euler-mid hover:bg-euler-dark text-white text-xs font-bold transition shadow-xs">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    651 47 34 05
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ÁREA DE CONTENIDO PRINCIPAL A LA DERECHA (margin-left: 240px)       -->
+    <!-- ===================================================================== -->
+    <div class="main-content-offset bg-white min-h-screen border-b border-slate-200">
+        <main class="max-w-6xl mx-auto space-y-16 bg-white">
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 1: QUIÉNES SOMOS                                      -->
+            <!-- ============================================================= -->
+            <section id="quienes-somos">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+                    <div class="xl:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider">
+                            <span>Tu centro de apoyo escolar en Requena</span>
+                        </div>
+                        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-euler-ink tracking-tight leading-tight">
+                            Refuerzo académico personalizado hasta 2.º de Bachillerato
+                        </h1>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            En <strong class="text-euler-ink font-semibold">EULER Academia Requena</strong> (Centro de Formación &amp; Negocios) ayudamos a cada estudiante a alcanzar su máximo rendimiento académico con hábitos de estudio sólidos y seguimiento individualizado.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Nos especializamos en impartir <strong class="text-euler-dark font-semibold">clases de repaso de todas las asignaturas hasta 2.º de Bachillerato</strong>, abarcando Educación Primaria, Educación Secundaria Obligatoria (ESO), Bachillerato en todas sus modalidades, preparación específica para las pruebas de acceso a la universidad (<strong class="text-euler-ink font-semibold">PAU / EBAU</strong>), además de Idiomas y Ciclos Formativos.
+                        </p>
+                        <p>
+                            Nuestro equipo docente adapta las explicaciones al ritmo real de cada alumno, resolviendo dudas diarias, reforzando la base teórica y practicando ejercicios tipo examen en un entorno cercano y motivador.
+                        </p>
+
+                        <!-- Indicadores clave -->
+                        <div class="grid grid-cols-3 gap-3 pt-3">
+                            <div class="p-3.5 rounded-2xl bg-euler-soft border border-slate-200/70 text-center">
+                                <span class="block font-display text-xl sm:text-2xl font-extrabold text-euler-lime">100%</span>
+                                <span class="text-xs font-medium text-slate-600">Atención cercana</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-euler-soft border border-slate-200/70 text-center">
+                                <span class="block font-display text-xl sm:text-2xl font-extrabold text-euler-lime">Hasta 2.º</span>
+                                <span class="text-xs font-medium text-slate-600">Bachillerato y PAU</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-euler-soft border border-slate-200/70 text-center">
+                                <span class="block font-display text-xl sm:text-2xl font-extrabold text-euler-lime">4,7 ★</span>
+                                <span class="text-xs font-medium text-slate-600">Valoración familias</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta visual ilustrativa a la derecha del texto (como el recuadro del boceto) -->
+                    <div class="xl:col-span-5">
+                        <div class="rounded-3xl overflow-hidden border-2 border-euler-lime/30 bg-euler-soft shadow-md">
+                            <!-- Ilustración vectorial detallada de aula EULER con alumnos trabajando en grupo reducido -->
+                            <div class="relative bg-gradient-to-b from-slate-100 to-emerald-50/70 p-4">
+                                <svg class="w-full h-auto rounded-2xl shadow-inner bg-white" viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de una clase de repaso en grupo reducido en Academia Euler">
+                                    <!-- Pared y estantería con libros al fondo (inspirada en el aula real) -->
+                                    <rect width="420" height="310" fill="#F8FAFC"></rect>
+                                    <rect x="330" y="0" width="90" height="190" fill="#65B307" opacity="0.85"></rect>
+                                    <!-- Estantería blanca con libros de colores -->
+                                    <rect x="35" y="18" width="165" height="95" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"></rect>
+                                    <line x1="35" y1="50" x2="200" y2="50" stroke="#CBD5E1" stroke-width="2"></line>
+                                    <line x1="35" y1="82" x2="200" y2="82" stroke="#CBD5E1" stroke-width="2"></line>
+                                    <line x1="90" y1="18" x2="90" y2="113" stroke="#CBD5E1" stroke-width="2"></line>
+                                    <line x1="145" y1="18" x2="145" y2="113" stroke="#CBD5E1" stroke-width="2"></line>
+                                    <!-- Libros en estantería -->
+                                    <rect x="43" y="25" width="7" height="23" rx="1" fill="#65B307"></rect>
+                                    <rect x="52" y="27" width="6" height="21" rx="1" fill="#3B82F6"></rect>
+                                    <rect x="60" y="24" width="8" height="24" rx="1" fill="#F59E0B"></rect>
+                                    <rect x="70" y="26" width="6" height="22" rx="1" fill="#EF4444"></rect>
+                                    <rect x="98" y="25" width="8" height="23" rx="1" fill="#10B981"></rect>
+                                    <rect x="108" y="27" width="7" height="21" rx="1" fill="#6366F1"></rect>
+                                    <rect x="152" y="57" width="8" height="23" rx="1" fill="#65B307"></rect>
+                                    <rect x="162" y="55" width="7" height="25" rx="1" fill="#0EA5E9"></rect>
+
+                                    <!-- Gran mesa blanca central de estudio en perspectiva -->
+                                    <polygon points="105,135 315,135 365,295 55,295" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"></polygon>
+                                    <polygon points="55,295 365,295 365,305 55,305" fill="#CBD5E1"></polygon>
+
+                                    <!-- Cuadernos, carpetas y calculadoras científicas sobre la mesa -->
+                                    <!-- Carpeta rosa primer plano -->
+                                    <rect x="95" y="228" width="62" height="46" rx="4" transform="rotate(-6 95 228)" fill="#FDA4AF" stroke="#F43F5E" stroke-width="1.5"></rect>
+                                    <rect x="108" y="236" width="22" height="10" rx="2" transform="rotate(-6 108 236)" fill="#FFFFFF"></rect>
+                                    <!-- Calculadora científica 1 -->
+                                    <rect x="172" y="218" width="24" height="36" rx="3" transform="rotate(-14 172 218)" fill="#334155"></rect>
+                                    <rect x="176" y="222" width="16" height="8" rx="1" transform="rotate(-14 176 222)" fill="#A7F3D0"></rect>
+                                    <!-- Cuaderno y calculadora izquierda -->
+                                    <rect x="115" y="175" width="48" height="36" rx="3" transform="rotate(10 115 175)" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"></rect>
+                                    <rect x="134" y="182" width="18" height="26" rx="2" fill="#1E293B"></rect>
+                                    <!-- Carpeta morada y cuaderno derecha -->
+                                    <rect x="242" y="168" width="54" height="38" rx="3" transform="rotate(12 242 168)" fill="#C084FC" stroke="#9333EA" stroke-width="1.5"></rect>
+                                    <rect x="248" y="162" width="44" height="32" rx="2" transform="rotate(12 248 162)" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"></rect>
+                                    <!-- Carpeta verde menta derecha abajo -->
+                                    <rect x="248" y="215" width="58" height="42" rx="3" fill="#99F6E4" stroke="#14B8A6" stroke-width="1.5"></rect>
+
+                                    <!-- Alumnos estilizados alrededor de la mesa concentrados -->
+                                    <!-- Alumno fondo -->
+                                    <circle cx="210" cy="112" r="16" fill="#1E293B"></circle>
+                                    <path d="M182 135 C182 122, 238 122, 238 135 Z" fill="#0F172A"></path>
+                                    <!-- Alumna izquierda media -->
+                                    <circle cx="96" cy="145" r="17" fill="#451A03"></circle>
+                                    <path d="M68 182 C68 160, 118 158, 122 182 Z" fill="#94A3B8"></path>
+                                    <!-- Alumna izquierda primer plano -->
+                                    <circle cx="66" cy="195" r="19" fill="#B45309"></circle>
+                                    <path d="M35 248 C35 215, 98 215, 102 248 Z" fill="#1E293B"></path>
+                                    <!-- Alumna derecha media -->
+                                    <circle cx="322" cy="148" r="17" fill="#78350F"></circle>
+                                    <path d="M294 185 C298 160, 350 160, 352 185 Z" fill="#15803D"></path>
+                                    <!-- Alumna derecha primer plano -->
+                                    <circle cx="350" cy="202" r="19" fill="#92400E"></circle>
+                                    <path d="M312 258 C314 222, 384 222, 386 258 Z" fill="#CBD5E1"></path>
+                                    <!-- Alumna primer plano centro -->
+                                    <circle cx="215" cy="252" r="21" fill="#451A03"></circle>
+                                    <path d="M168 308 C172 272, 258 272, 262 308 Z" fill="#64748B"></path>
+                                </svg>
+                            </div>
+                            <div class="px-5 py-4 bg-white border-t border-slate-200/80 flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-bold text-euler-ink">Grupos reducidos · Atención personalizada</p>
+                                    <p class="text-xs text-slate-500">Trabajo diario con seguimiento individualizado</p>
+                                </div>
+                                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-euler-lime/15 text-euler-dark font-bold text-xs">
+                                    EULER
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-200">
+
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 2: NIVELES Y ASIGNATURAS                              -->
+            <!-- ============================================================= -->
+            <section id="niveles" class="scroll-mt-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider mb-3">
+                    <span>Oferta educativa</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-euler-ink tracking-tight mb-3">
+                    Niveles y Asignaturas que impartimos
+                </h2>
+                <p class="text-slate-600 max-w-3xl mb-8">
+                    Cubrimos todas las etapas escolares y formativas para ofrecer una continuidad educativa sólida desde la base hasta el acceso a la universidad o al mundo profesional.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Tarjeta 1: Primaria y ESO -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200/90 hover:border-euler-lime transition">
+                        <div class="w-11 h-11 rounded-xl bg-euler-lime text-white flex items-center justify-center mb-4 shadow-xs">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-euler-ink mb-2">Educación Primaria y ESO (1.º a 4.º)</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Refuerzo diario de deberes, comprensión lectora, resolución de problemas y consolidación de todas las materias troncales.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Matemáticas</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Lengua y Literatura</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Física y Química</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Biología y Geología</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Geografía e Historia</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: 1.º y 2.º de Bachillerato + PAU/EBAU -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border-2 border-euler-lime/60 hover:border-euler-lime transition relative">
+                        <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-euler-lime text-white text-[11px] font-bold uppercase">Especialidad</span>
+                        <div class="w-11 h-11 rounded-xl bg-euler-dark text-white flex items-center justify-center mb-4 shadow-xs">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-euler-ink mb-2">1.º y 2.º de Bachillerato · PAU / EBAU</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Preparación rigurosa en Ciencias, Humanidades y Ciencias Sociales para superar el curso con nota y afrontar con garantías la PAU / EBAU.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-euler-dark border border-euler-lime/40">Matemáticas II y CCSS</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-euler-dark border border-euler-lime/40">Física y Química</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-euler-dark border border-euler-lime/40">Dibujo Técnico</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-euler-dark border border-euler-lime/40">Economía e Historia</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-euler-dark border border-euler-lime/40">Sintaxis y Comentario</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: Idiomas -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200/90 hover:border-euler-lime transition">
+                        <div class="w-11 h-11 rounded-xl bg-euler-lime text-white flex items-center justify-center mb-4 shadow-xs">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-euler-ink mb-2">Idiomas y Refuerzo Lingüístico</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Apoyo escolar en lenguas extranjeras y lengua autonómica, mejorando gramática, expresión escrita, comprensión oral y conversación.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Inglés (Todos los niveles)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Francés</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Valenciano</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4: Ciclos Formativos -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200/90 hover:border-euler-lime transition">
+                        <div class="w-11 h-11 rounded-xl bg-euler-lime text-white flex items-center justify-center mb-4 shadow-xs">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-euler-ink mb-2">Ciclos Formativos y Formación</h3>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Acompañamiento en módulos técnicos, contabilidad, administración y pruebas de acceso a Ciclos Formativos de Grado Medio y Superior.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Grado Medio y Superior</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Contabilidad y Empresa</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-xs font-semibold text-slate-700 border border-slate-200">Pruebas de Acceso</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-200">
+
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 3: METODOLOGÍA                                        -->
+            <!-- ============================================================= -->
+            <section id="metodologia">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider mb-3">
+                    <span>Cómo trabajamos</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-euler-ink tracking-tight mb-3">
+                    Nuestra Metodología de Enseñanza
+                </h2>
+                <p class="text-slate-600 max-w-3xl mb-8">
+                    Combinamos explicación clara, práctica guiada y autonomía progresiva para que el estudiante comprenda de verdad cada materia y gane seguridad ante los exámenes.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-euler-lime text-white font-display font-extrabold flex items-center justify-center shrink-0">01</div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-euler-ink mb-1">Grupos reducidos</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Atención individualizada en grupos de tamaño reducido para adaptarnos al nivel y ritmo de aprendizaje de cada alumno.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-euler-lime text-white font-display font-extrabold flex items-center justify-center shrink-0">02</div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-euler-ink mb-1">Resolución de dudas al instante</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Aclaración inmediata de conceptos teóricos, ejercicios de clase y deberes diarios antes de que se acumulen dificultades.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-euler-lime text-white font-display font-extrabold flex items-center justify-center shrink-0">03</div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-euler-ink mb-1">Preparación específica de exámenes</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Entrenamiento con modelos reales de examen de instituto y convocatorias anteriores de PAU / EBAU.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-euler-lime text-white font-display font-extrabold flex items-center justify-center shrink-0">04</div>
+                        <div>
+                            <h3 class="font-display font-bold text-base text-euler-ink mb-1">Seguimiento continuo con familias</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Comunicación cercana y transparente con padres y madres sobre evolución académica, asistencia y resultados.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-200">
+
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 4: NUESTRAS AULAS                                     -->
+            <!-- ============================================================= -->
+            <section id="aulas">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider mb-3">
+                    <span>Instalaciones y entorno</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-euler-ink tracking-tight mb-3">
+                    Nuestras Aulas en el corazón de Requena
+                </h2>
+                <p class="text-slate-600 max-w-3xl mb-6">
+                    Contamos con aulas luminosas, climatizadas y equipadas con material de consulta en Calle Algaira, 5 (Requena), con mesas compartidas amplias de trabajo colaborativo y supervisión docente directa.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-euler-soft border border-slate-200">
+                        <p class="font-display font-bold text-sm text-euler-ink mb-1">Mesas de trabajo supervisado</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Disposición cercana que permite al profesor atender dudas paso a paso sin interrumpir el estudio del resto del grupo.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-euler-soft border border-slate-200">
+                        <p class="font-display font-bold text-sm text-euler-ink mb-1">Biblioteca y material de consulta</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Libros de texto, formularios de ciencias, diccionarios y colecciones de ejercicios resueltos por nivel educativo.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-euler-soft border border-slate-200">
+                        <p class="font-display font-bold text-sm text-euler-ink mb-1">Ambiente acogedor y climatizado</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">Espacios cómodos y bien iluminados pensados para aprovechar al máximo las tardes de estudio en Requena.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-slate-200">
+
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 5: RESEÑAS Y COMUNIDAD                                -->
+            <!-- ============================================================= -->
+            <section id="resenas" class="scroll-mt-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider mb-3">
+                    <span>Opiniones y confianza</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-euler-ink tracking-tight mb-3">
+                    Reseñas y Comunidad en Requena
+                </h2>
+                <p class="text-slate-600 max-w-3xl mb-8">
+                    La confianza de las familias y el progreso académico de nuestros alumnos son nuestra mejor carta de presentación.
+                </p>
+
+                <!-- Bloque de reseñas y comunidad -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Valoración Google -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-xs font-display font-extrabold text-xl text-euler-mid">
+                            G
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-display font-extrabold text-xl text-euler-ink">4,7 / 5</span>
+                                <div class="flex text-amber-400 text-base" aria-label="4.7 de 5 estrellas">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Centro de Formación y Negocios EULER en Google</p>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Valorado positivamente por alumnos y padres de Requena por la cercanía del profesorado y los resultados académicos obtenidos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Comunidad Facebook -->
+                    <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 shadow-xs font-display font-extrabold text-xl">
+                            f
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="font-display font-extrabold text-xl text-euler-ink">5,0 / 5</span>
+                                <div class="flex text-amber-400 text-base" aria-label="5 de 5 estrellas">
+                                    ★★★★★
+                                </div>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Más de 840 seguidores en EULER Academia Requena</p>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Comunidad activa donde compartimos novedades del curso, fechas de exámenes, consejos de estudio y apertura de matrículas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonios representativos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <blockquote class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                        <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mb-3">
+                            “Gracias al apoyo constante en 2.º de Bachillerato conseguí aprobar Matemáticas y Física con muy buena nota y llegar tranquila a la PAU. Explican las cosas con muchísima paciencia.”
+                        </p>
+                        <footer class="text-xs font-bold text-euler-ink">— Alumna de 2.º de Bachillerato · Requena</footer>
+                    </blockquote>
+                    <blockquote class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+                        <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mb-3">
+                            “Trato muy cercano y grupos reducidos de verdad. Nuestro hijo ha ganado hábito de estudio diario desde que viene a repaso por las tardes.”
+                        </p>
+                        <footer class="text-xs font-bold text-euler-ink">— Familia de alumno de ESO · Requena</footer>
+                    </blockquote>
+                </div>
+            </section>
+
+            <hr class="border-slate-200">
+
+            <!-- ============================================================= -->
+            <!-- SECCIÓN 6: UBICACIÓN Y CONTACTO                               -->
+            <!-- ============================================================= -->
+            <section id="contacto" class="scroll-mt-8 pb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-euler-lime/15 text-euler-deep text-xs font-bold uppercase tracking-wider mb-3">
+                    <span>Ven a conocernos</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-euler-ink tracking-tight mb-3">
+                    Ubicación y Contacto
+                </h2>
+                <p class="text-slate-600 max-w-3xl mb-8">
+                    Estamos en Calle Algaira, 5 (Requena). Puedes llamarnos, escribirnos o rellenar el siguiente formulario para reservar tu plaza de repaso.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Columna datos reales de contacto + mapa -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="p-6 rounded-2xl bg-euler-soft border border-slate-200 space-y-4">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-euler-lime/15 text-euler-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Dirección</h3>
+                                    <p class="text-sm font-bold text-euler-ink mt-0.5">Calle Algaira, 5</p>
+                                    <p class="text-sm text-slate-600">46340 Requena, Valencia</p>
+                                </div>
+                            </div>
+
+                            <!-- Teléfonos -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-euler-lime/15 text-euler-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Teléfonos de contacto</h3>
+                                    <p class="text-sm font-bold text-euler-ink mt-0.5">
+                                        <a href="tel:651473405" class="hover:text-euler-lime transition">651 47 34 05</a>
+                                    </p>
+                                    <p class="text-sm font-bold text-euler-ink">
+                                        <a href="tel:686532476" class="hover:text-euler-lime transition">686 532 476</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horario -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-euler-lime/15 text-euler-dark flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Horario de atención y clases</h3>
+                                    <p class="text-sm font-bold text-euler-ink mt-0.5">Lunes a Viernes</p>
+                                    <p class="text-sm text-slate-600">Abierto hasta las <strong class="text-euler-dark">21:30 h</strong></p>
+                                </div>
+                            </div>
+
+                            <!-- Redes sociales -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-[#1877F2]/15 text-[#1877F2] flex items-center justify-center shrink-0 font-display font-extrabold text-base">
+                                    f
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Redes sociales</h3>
+                                    <p class="text-sm font-bold text-euler-ink mt-0.5">Facebook: EULER Academia Requena</p>
+                                    <p class="text-xs text-slate-600">Más de 840 seguidores en nuestra comunidad</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa embebido de Google Maps centrado en Calle Algaira 5, Requena -->
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-xs h-52 bg-slate-100">
+                            <iframe
+                                title="Ubicación de EULER Academia Requena en Calle Algaira, 5"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Calle%20Algaira%205%2C%2046340%20Requena%2C%20Valencia&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Formulario interactivo de solicitud de plaza o información -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-5">
+                            <h3 class="font-display text-xl font-bold text-euler-ink">Solicita información o reserva plaza</h3>
+                            <p class="text-xs text-slate-500">Completa tus datos y te responderemos lo antes posible para organizar el horario que mejor se adapte al alumno.</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nombre" class="block text-xs font-bold text-slate-700 mb-1.5">Nombre del alumno o familia *</label>
+                                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Laura Martínez" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-euler-lime focus:ring-2 focus:ring-euler-lime/20">
+                                </div>
+                                <div>
+                                    <label for="telefono" class="block text-xs font-bold text-slate-700 mb-1.5">Teléfono de contacto *</label>
+                                    <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 123 456" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-euler-lime focus:ring-2 focus:ring-euler-lime/20">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nivel" class="block text-xs font-bold text-slate-700 mb-1.5">Nivel educativo *</label>
+                                    <select id="nivel" name="nivel" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-euler-lime focus:ring-2 focus:ring-euler-lime/20">
+                                        <option value="">Selecciona un curso...</option>
+                                        <option value="Primaria">Educación Primaria</option>
+                                        <option value="ESO">ESO (1.º a 4.º)</option>
+                                        <option value="1 Bachillerato">1.º de Bachillerato</option>
+                                        <option value="2 Bachillerato / PAU">2.º de Bachillerato / PAU (EBAU)</option>
+                                        <option value="Idiomas">Idiomas (Inglés, Francés, Valenciano)</option>
+                                        <option value="Ciclos Formativos">Ciclos Formativos</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="asignaturas" class="block text-xs font-bold text-slate-700 mb-1.5">Asignaturas a reforzar</label>
+                                    <input type="text" id="asignaturas" name="asignaturas" placeholder="Ej. Matemáticas, Física, Inglés..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-euler-lime focus:ring-2 focus:ring-euler-lime/20">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-xs font-bold text-slate-700 mb-1.5">Observaciones o disponibilidad horaria</label>
+                                <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos qué días o tardes os vendrían mejor..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-euler-lime focus:ring-2 focus:ring-euler-lime/20"></textarea>
+                            </div>
+
+                            <!-- Caja de mensajes de validación o confirmación (sin usar alert) -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-euler-lime hover:bg-euler-mid text-white font-display font-bold text-sm tracking-wide shadow-sm transition cursor-pointer">
+                                Enviar solicitud de información
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA CORPORATIVO (alineado con el ancho del área derecha)    -->
+    <!-- ===================================================================== -->
+    <footer class="main-content-offset !mt-0 bg-euler-dark text-white/90 !py-8 border-t border-euler-mid">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div>
+                <p class="font-display font-bold text-white">EULER Academia Requena · Centro de Formación &amp; Negocios</p>
+                <p class="text-white/75 mt-0.5">Calle Algaira, 5 · 46340 Requena (Valencia) · Tel. 651 47 34 05 / 686 532 476</p>
+            </div>
+            <p class="text-white/70 text-xs">© 2026 EULER Academia Requena. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: NAVEGACIÓN ACTIVA, SMOOTH SCROLL Y VALIDACIÓN FORMULARIO  -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var navLinks = document.querySelectorAll(".nav-item");
+            var sections = document.querySelectorAll("main section[id]");
+
+            // 1. Desplazamiento suave explícito al pinchar cualquier apartado del navbar izquierdo
+            for (var i = 0; i < navLinks.length; i++) {
+                navLinks[i].addEventListener("click", function (event) {
+                    var targetId = this.getAttribute("href");
+                    if (targetId && targetId.charAt(0) === "#") {
+                        var targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            event.preventDefault();
+                            targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    }
+                });
+            }
+
+            // 2. Resaltado automático de la sección activa al hacer scroll (ScrollSpy)
+            function updateActiveNav() {
+                var currentId = "";
+                var scrollPosition = window.scrollY + 170;
+
+                for (var j = 0; j < sections.length; j++) {
+                    var sectionTop = sections[j].offsetTop;
+                    var sectionHeight = sections[j].offsetHeight;
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentId = sections[j].getAttribute("id");
+                    }
+                }
+
+                // Si se llega al final de la página, activar la última sección (#contacto)
+                if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 40 && sections.length > 0) {
+                    currentId = sections[sections.length - 1].getAttribute("id");
+                }
+
+                if (currentId !== "") {
+                    for (var k = 0; k < navLinks.length; k++) {
+                        var linkSection = navLinks[k].getAttribute("data-section");
+                        var arrowIcon = navLinks[k].querySelector("svg");
+                        if (linkSection === currentId) {
+                            navLinks[k].classList.add("active");
+                            if (arrowIcon) {
+                                arrowIcon.classList.remove("text-slate-400");
+                                arrowIcon.classList.add("text-euler-mid");
+                            }
+                        } else {
+                            navLinks[k].classList.remove("active");
+                            if (arrowIcon) {
+                                arrowIcon.classList.remove("text-euler-mid");
+                                arrowIcon.classList.add("text-slate-400");
+                            }
+                        }
+                    }
+                }
+            }
+
+            window.addEventListener("scroll", updateActiveNav);
+            updateActiveNav();
+
+            // 3. Validación y envío interactivo del formulario de contacto
+            var contactForm = document.getElementById("contact-form");
+            var feedbackBox = document.getElementById("form-feedback");
+
+            if (contactForm && feedbackBox) {
+                contactForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    var nombreInput = document.getElementById("nombre").value.trim();
+                    var telefonoInput = document.getElementById("telefono").value.trim();
+                    var nivelInput = document.getElementById("nivel").value.trim();
+
+                    if (nombreInput === "" || telefonoInput === "" || nivelInput === "") {
+                        feedbackBox.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-300");
+                        feedbackBox.classList.add("bg-red-50", "text-red-800", "border", "border-red-300");
+                        feedbackBox.textContent = "Por favor, completa tu nombre, teléfono y el nivel educativo para que podamos atenderte.";
+                    } else {
+                        feedbackBox.classList.remove("hidden", "bg-red-50", "text-red-800", "border-red-300");
+                        feedbackBox.classList.add("bg-emerald-50", "text-emerald-900", "border", "border-emerald-300");
+                        feedbackBox.textContent = "¡Gracias, " + nombreInput + "! Hemos recibido tu consulta para " + nivelInput + ". Nos pondremos en contacto contigo en el teléfono " + telefonoInput + " muy pronto.";
+                        contactForm.reset();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
