@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubicación y Contacto | EULER Academia Requena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA SUPERIOR FIJA -->
+  <header class="site-header">
+    <a href="index.html" class="header-brand" aria-label="Inicio EULER Academia Requena">
+      <svg class="euler-logo-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Euler Centro de Formación y Negocios">
+        <text x="24" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold">e</text>
+        <text x="68" y="83" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="bold" transform="rotate(-10 80 70)">u</text>
+        <text x="104" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="bold">l</text>
+        <text x="130" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold">e</text>
+        <text x="176" y="76" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="bold">R</text>
+        <text x="32" y="99" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.7">CENTRO DE FORMACIÓN &amp; NEGOCIOS</text>
+      </svg>
+    </a>
+
+    <div class="header-location">
+      <span class="location-badge">Requena · Valencia</span>
+      <span class="header-subinfo">C/ Algaira, 5 · Tel: 651 47 34 05</span>
+    </div>
+  </header>
+
+  <!-- BARRA LATERAL IZQUIERDA FIJA -->
+  <aside class="sidebar" aria-label="Navegación principal">
+    <div>
+      <div class="sidebar-title">Índice de la Academia</div>
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html">
+            <span class="nav-index">1</span>
+            <span>Quiénes somos</span>
+          </a>
+        </li>
+        <li>
+          <a href="niveles.html">
+            <span class="nav-index">2</span>
+            <span>Niveles y Asignaturas</span>
+          </a>
+        </li>
+        <li>
+          <a href="metodologia.html">
+            <span class="nav-index">3</span>
+            <span>Metodología</span>
+          </a>
+        </li>
+        <li>
+          <a href="centro.html">
+            <span class="nav-index">4</span>
+            <span>Aulas y Reseñas</span>
+          </a>
+        </li>
+        <li>
+          <a href="contacto.html">
+            <span class="nav-index">5</span>
+            <span>Ubicación y Contacto</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <strong>Horario de tardes</strong>
+      Abierto hasta las 21:30 h
+    </div>
+  </aside>
+
+  <!-- CONTENIDO DERECHO -->
+  <main class="main-content">
+    <div class="page-container">
+      <div class="page-header">
+        <span class="page-kicker">Dónde estamos</span>
+        <h1>Ubicación y Contacto</h1>
+        <p>Ponte en contacto con nosotros para consultar horarios, grupos disponibles y tarifas.</p>
+      </div>
+
+      <section class="contact-grid">
+        <!-- DATOS DE CONTACTO REALES -->
+        <div class="card">
+          <h2 style="margin-bottom: 1rem;">Datos del centro</h2>
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Centro educativo</span>
+              <strong>Centro de Formación y Negocios EULER</strong> (EULER Academia Requena)
+            </li>
+            <li>
+              <span class="info-label">Dirección</span>
+              Calle Algaira, 5, 46340 Requena, Valencia
+            </li>
+            <li>
+              <span class="info-label">Teléfonos de contacto</span>
+              <a href="tel:+34651473405">651 47 34 05</a> / <a href="tel:+34686532476">686 532 476</a>
+            </li>
+            <li>
+              <span class="info-label">Horario habitual</span>
+              Tardes — Abierto hasta las <strong>21:30 h</strong>
+            </li>
+            <li>
+              <span class="info-label">Redes sociales</span>
+              Facebook: <strong>EULER Academia Requena</strong>
+            </li>
+          </ul>
+        </div>
+
+        <!-- FORMULARIO INTERACTIVO -->
+        <div class="card">
+          <h2 style="margin-bottom: 1rem;">Envíanos tu consulta</h2>
+          <form id="euler-contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="nombre">Nombre del alumno/a o familiar</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Laura García" required>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono de contacto</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 123 456" required>
+            </div>
+
+            <div class="form-group">
+              <label for="nivel">Curso o etapa educativa</label>
+              <select id="nivel" name="nivel">
+                <option value="2.º de Bachillerato / PAU">2.º de Bachillerato / PAU</option>
+                <option value="1.º de Bachillerato">1.º de Bachillerato</option>
+                <option value="ESO (1.º a 4.º)">ESO (1.º a 4.º)</option>
+                <option value="Educación Primaria">Educación Primaria</option>
+                <option value="Idiomas o Ciclos Formativos">Idiomas o Ciclos Formativos</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mensaje">Asignaturas o consulta</label>
+              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Indica qué asignaturas necesitas reforzar o tu disponibilidad..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar solicitud de información</button>
+            <div id="form-feedback" class="form-feedback" role="status"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- MAPA INTEGRADO EN CALLE ALGAIRA 5, REQUENA -->
+      <section class="map-wrapper">
+        <iframe
+          title="Mapa de ubicación de EULER Academia Requena en Calle Algaira 5"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-1.1065%2C39.4855%2C-1.0975%2C39.4905&amp;layer=mapnik&amp;marker=39.4880%2C-1.1020"
+          loading="lazy">
+        </iframe>
+      </section>
+
+      <footer class="page-footer">
+        <span><strong>EULER Academia Requena</strong> — Centro de Formación &amp; Negocios</span>
+        <span>C/ Algaira, 5 · 46340 Requena (Valencia)</span>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
